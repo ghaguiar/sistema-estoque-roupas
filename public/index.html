@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Estoque de Roupas</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main id="tela-login" class="login-caixa" hidden>
+  <h1>Sistema de Estoque de Roupas</h1>
+  <p id="login-subtitulo">Entra com teu login e senha.</p>
+  <div id="login-erro" class="erro" role="alert" hidden></div>
+  <form id="form-login">
+    <label id="campo-nome" hidden>Nome
+      <input id="login-nome" autocomplete="name">
+    </label>
+    <label>Login
+      <input id="login-login" autocomplete="username" required>
+    </label>
+    <label>Senha
+      <input id="login-senha" type="password" autocomplete="current-password" required>
+    </label>
+    <button id="login-botao" type="submit">Entrar</button>
+  </form>
+</main>
+
+<main id="tela-sistema" hidden>
+  <header>
+    <h1>Estoque de Roupas</h1>
+    <div><span id="quem"></span> <button id="sair" type="button">Sair</button></div>
+  </header>
+  <nav>
+    <button type="button" data-aba="pecas" class="aba ativa">Peças</button>
+    <button type="button" data-aba="historico" class="aba">Histórico</button>
+    <button type="button" data-aba="usuarios" class="aba" id="aba-usuarios" hidden>Usuários</button>
+  </nav>
+  <div id="aviso" class="erro" role="alert" hidden></div>
+
+  <section id="aba-pecas">
+    <div id="resumo" class="resumo"></div>
+    <form id="filtros" class="filtros">
+      <input id="f-busca" type="search" placeholder="Buscar por nome ou código">
+      <select id="f-categoria"><option value="">Categoria: todas</option></select>
+      <select id="f-tamanho"><option value="">Tamanho: todos</option></select>
+      <select id="f-cor"><option value="">Cor: todas</option></select>
+      <select id="f-estoque">
+        <option value="tudo">Estoque: tudo</option>
+        <option value="baixo">Estoque baixo</option>
+        <option value="zerado">Estoque zerado</option>
+        <option value="desativadas" id="opcao-desativadas" hidden>Desativadas</option>
+      </select>
+      <select id="f-ordem">
+        <option value="nome">Ordenar: nome</option>
+        <option value="quantidade">Ordenar: quantidade</option>
+        <option value="preco">Ordenar: preço</option>
+      </select>
+      <button type="button" id="limpar-filtros">Limpar filtros</button>
+      <button type="button" id="nova-peca">Nova peça</button>
+    </form>
+    <p id="contador"></p>
+    <div id="lista-pecas"></div>
+  </section>
+
+  <section id="aba-historico" hidden>
+    <form id="filtros-historico" class="filtros">
+      <input id="h-busca" type="search" placeholder="Buscar no histórico">
+      <select id="h-tipo">
+        <option value="">Tipo: todos</option>
+        <option value="entrada">Entrada</option><option value="saida">Saída</option>
+        <option value="ajuste">Ajuste</option><option value="cadastro">Cadastro</option>
+        <option value="edicao">Edição</option><option value="desativacao">Desativação</option>
+        <option value="reativacao">Reativação</option>
+      </select>
+      <button type="button" id="limpar-historico">Limpar filtros</button>
+    </form>
+    <p id="contador-historico"></p>
+    <div id="lista-historico"></div>
+  </section>
+
+  <section id="aba-usuarios" hidden>
+    <form id="form-usuario" class="filtros">
+      <input id="u-nome" placeholder="Nome do funcionário" required>
+      <input id="u-login" placeholder="Login (ex.: funcionario1)" required>
+      <input id="u-senha" type="password" placeholder="Senha inicial" required>
+      <button type="submit">Criar funcionário</button>
+    </form>
+    <div id="lista-usuarios"></div>
+  </section>
+</main>
+
+<dialog id="dialogo">
+  <form id="form-dialogo" method="dialog">
+    <h2 id="dialogo-titulo"></h2>
+    <div id="dialogo-erro" class="erro" role="alert" hidden></div>
+    <div id="dialogo-campos"></div>
+    <div class="dialogo-acoes">
+      <button type="button" id="dialogo-cancelar">Cancelar</button>
+      <button type="submit" id="dialogo-salvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+<script src="/app.js"></script>
+</body>
+</html>

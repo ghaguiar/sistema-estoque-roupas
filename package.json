@@ -1,0 +1,1 @@
+{"description":"Sistema web privado de controle e cadastro de estoque de roupas para equipe pequena.","engines":{"node":">=22.5"},"name":"sistema-estoque-roupas","private":true,"scripts":{"start":"node server.js","test":"node tests/smoke.test.mjs"},"type":"commonjs","version":"1.0.0"}
